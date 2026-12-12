@@ -1,25 +1,119 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>COD Order Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f1ec;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      margin-top: 14px;
+      font-size: 14px;
+      color: #444;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #381e7e;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+    }
+  </style>
 </head>
 <body>
-  <h1>Add a new order</h1>
+  <div class="card">
+    <h1>Add a new order</h1>
 
-  <form>
-    <label>Customer name</label><br>
-    <input type="text" placeholder="Hamza"><br><br>
+    <form>
+      <label>Customer name</label>
+      <input id="customer" type="text" placeholder="Hamza">
 
-    <label>Phone</label><br>
-    <input type="text" placeholder="0300 6854813"><br><br>
+      <label>Phone</label>
+      <input id="phone" type="text" placeholder="0300 1234567">
 
-    <label>Items</label><br>
-    <input type="text" placeholder="Royal Oud 50ml"><br><br>
+      <label>Items</label>
+      <input id="items" type="text" placeholder="Royal Oud 50ml">
 
-    <label>Amount (Rs)</label><br>
-    <input type="number" placeholder="4500"><br><br>
+      <label>Amount (Rs)</label>
+      <input id="amount" type="number" placeholder="4500">
 
-    <button type="button">Save order</button>
-  </form>
+      <button type="button" id="saveBtn">Save order</button>
+    </form>
+  </div>
+
+  <div class="card" style="margin-top: 16px;">
+    <h1>Orders</h1>
+    <ul id="orderList"></ul>
+  </div>
+
+  <script>
+    const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+
+    function showOrders() {
+      const list = document.getElementById('orderList');
+      list.innerHTML = '';
+
+      for (const order of orders) {
+        const li = document.createElement('li');
+        li.textContent = order.customer + ' - ' + order.items +
+          ' - Rs ' + order.amount + ' (' + order.payment + ')';
+        list.appendChild(li);
+      }
+    }
+
+    document.getElementById('saveBtn').addEventListener('click', function () {
+      const order = {
+        customer: document.getElementById('customer').value,
+        phone: document.getElementById('phone').value,
+        items: document.getElementById('items').value,
+        amount: Number(document.getElementById('amount').value),
+        payment: 'received'
+      };
+
+      orders.push(order);
+      localStorage.setItem('orders', JSON.stringify(orders));
+      showOrders();
+
+      document.getElementById('customer').value = '';
+      document.getElementById('phone').value = '';
+      document.getElementById('items').value = '';
+      document.getElementById('amount').value = '';
+    });
+    showOrders();
+  </script>
 </body>
 </html>
